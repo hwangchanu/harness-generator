@@ -1,0 +1,4 @@
+# harness-generator
+.harness/state/
+*.harness-new
+.claude/settings.local.json

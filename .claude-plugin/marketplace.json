@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "harness-generator",
+  "description": "Project-specific harness generator for Claude Code and Codex",
+  "owner": {
+    "name": "hwangchanu",
+    "url": "https://github.com/hwangchanu"
+  },
+  "plugins": [
+    {
+      "name": "harness",
+      "description": "Interview-driven generator for project-specific Claude Code and Codex harnesses.",
+      "category": "development",
+      "source": "./plugin"
+    }
+  ]
+}

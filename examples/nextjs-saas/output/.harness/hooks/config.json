@@ -1,0 +1,18 @@
+{
+  "protectedBranches": [
+    "main"
+  ],
+  "protectPaths": [
+    ".env",
+    ".env.*",
+    "**/secrets/**",
+    "**/*.pem",
+    "**/*.key"
+  ],
+  "denyCommands": [
+    "prisma migrate reset",
+    "prisma db push"
+  ],
+  "verifyCommand": "pnpm typecheck && pnpm lint && pnpm test",
+  "formatFileCommand": "pnpm exec prettier --write {file}"
+}

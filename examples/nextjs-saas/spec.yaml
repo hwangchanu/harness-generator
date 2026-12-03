@@ -1,0 +1,136 @@
+# Example: a B2B invoicing SaaS on Next.js + Prisma, deployed to Vercel.
+# Generate with: harnessgen generate --spec examples/nextjs-saas/spec.yaml --dir examples/nextjs-saas/output
+version: 1
+targets: [claude, codex]
+
+project:
+  name: Billflow
+  description: >-
+    Billflow is a B2B invoicing SaaS for small agencies. Users create clients, issue invoices,
+    collect payments through Stripe, and see cash-flow reports. Multi-tenant: every row belongs
+    to an organization.
+  type: web-app
+  domain: B2B invoicing & payments
+  glossary:
+    - term: Organization
+      meaning: The tenant. Every query must be scoped by organizationId.
+    - term: Invoice
+      meaning: Draft → Issued → Paid | Void. Issued invoices are immutable; corrections create a credit note.
+    - term: Credit note
+      meaning: A negative invoice that references the invoice it corrects.
+  structure:
+    - path: src/app/
+      purpose: Next.js App Router pages and route handlers
+    - path: src/server/
+      purpose: Domain services; the only layer allowed to talk to Prisma
+    - path: src/components/
+      purpose: Shared React components (shadcn/ui based)
+    - path: prisma/
+      purpose: Schema and migrations
+    - path: e2e/
+      purpose: Playwright end-to-end tests
+  notes: |
+    - Money is stored as integer minor units (`amountCents`) with an ISO currency code. Never use floats for money.
+    - Stripe webhooks (`src/app/api/stripe/webhook`) must stay idempotent: check `stripeEventId` before processing.
+    - Tenant isolation is the #1 security property. Any new query without an `organizationId` filter is a bug.
+
+stack:
+  languages: [typescript]
+  frameworks: [nextjs, react, prisma, tailwind]
+  packageManager: pnpm
+  runtime: { node: "22" }
+  commands:
+    install: pnpm install
+    dev: pnpm dev
+    build: pnpm build
+    test: pnpm test
+    testFile: pnpm exec vitest run {file}
+    lint: pnpm lint
+    typecheck: pnpm typecheck
+    formatFile: pnpm exec prettier --write {file}
+
+conventions:
+  git:
+    commitStyle: conventional
+    branchPrefix: feat/
+    protectedBranches: [main]
+  testing:
+    tdd: true
+    coverageTarget: 80
+
+rules:
+  - catalog: core-workflow
+  - catalog: testing
+  - catalog: security
+  - catalog: git
+  - catalog: typescript
+  - catalog: react
+  - catalog: api-design
+  - id: multi-tenancy
+    title: Multi-tenancy
+    paths: ["src/server/**/*.ts", "src/app/api/**/*.ts"]
+    body: |
+      - Every Prisma query on tenant data filters by `organizationId` taken from the session, never from the request body.
+      - Use the `withOrg(session)` helper in `src/server/db.ts`; do not import `prisma` directly in route handlers.
+      - Add a test proving a user from org A cannot read or modify org B's data for every new endpoint.
+
+skills:
+  - catalog: plan-feature
+  - catalog: tdd
+  - catalog: verify
+  - catalog: code-review
+  - catalog: commit
+  - name: add-migration
+    description: Create and apply a Prisma migration. Use when the user asks to change the database schema.
+    invocation: manual
+    argumentHint: <migration-name>
+    body: |
+      # Add a Prisma migration
+
+      1. Edit `prisma/schema.prisma`. New columns on existing tables must be nullable or have a default.
+      2. Run `pnpm exec prisma migrate dev --name <migration-name>` against the local database only.
+      3. Review the generated SQL in `prisma/migrations/`; call out anything destructive (drops, type changes) to the user.
+      4. Update affected services in `src/server/` and their tests, then run the `verify` skill.
+
+agents:
+  - catalog: code-reviewer
+  - catalog: planner
+  - catalog: test-writer
+  - catalog: security-reviewer
+
+hooks:
+  - recipe: guard-commands
+  - recipe: protect-paths
+  - recipe: format-on-edit
+  - recipe: verify-on-stop
+  - recipe: session-context
+
+mcp:
+  - preset: context7
+  - preset: playwright
+  - name: stripe
+    transport: http
+    url: https://mcp.stripe.com
+    bearerTokenEnv: STRIPE_TEST_KEY
+
+permissions:
+  autonomy: balanced
+  denyCommands: ["prisma migrate reset", "prisma db push"]
+
+deploy:
+  environments:
+    - name: preview
+      platform: vercel
+      trigger: every pull request (automatic)
+      requiresApproval: false
+    - name: production
+      platform: vercel
+      trigger: merge to main
+      url: https://app.billflow.example
+      requiresApproval: true
+      checks:
+        - Pending Prisma migrations reviewed and backward compatible
+        - Stripe webhook secret configured for production
+        - Feature flags for unfinished work are off
+  ci:
+    provider: github-actions

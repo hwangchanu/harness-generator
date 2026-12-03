@@ -1,0 +1,35 @@
+{
+  "name": "harness",
+  "version": "0.1.0",
+  "description": "Interview-driven generator for project-specific Claude Code and Codex harnesses: rules, skills, subagents, hooks, permissions, MCP and CI from one spec.",
+  "license": "MIT",
+  "keywords": [
+    "harness",
+    "agents",
+    "skills",
+    "hooks",
+    "claude-code",
+    "scaffolding"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Harness Generator",
+    "shortDescription": "Generate a project-specific agent harness",
+    "longDescription": "Interviews you about your project (domain, architecture, conventions, autonomy, deployment) and generates AGENTS.md, skills, subagents, hooks, rules, MCP config and CI tailored to it, for both Codex and Claude Code from a single spec.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use the harness new skill to set up a harness for this project."
+    ]
+  },
+  "author": {
+    "name": "hwangchanu",
+    "url": "https://github.com/hwangchanu"
+  },
+  "homepage": "https://github.com/hwangchanu/harness-generator",
+  "repository": "https://github.com/hwangchanu/harness-generator"
+}

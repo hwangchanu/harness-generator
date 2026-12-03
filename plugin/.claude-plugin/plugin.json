@@ -1,0 +1,20 @@
+{
+  "name": "harness",
+  "version": "0.1.0",
+  "description": "Interview-driven generator for project-specific Claude Code and Codex harnesses: rules, skills, subagents, hooks, permissions, MCP and CI from one spec.",
+  "license": "MIT",
+  "keywords": [
+    "harness",
+    "agents",
+    "skills",
+    "hooks",
+    "codex",
+    "scaffolding"
+  ],
+  "author": {
+    "name": "hwangchanu",
+    "url": "https://github.com/hwangchanu"
+  },
+  "homepage": "https://github.com/hwangchanu/harness-generator",
+  "repository": "https://github.com/hwangchanu/harness-generator"
+}
