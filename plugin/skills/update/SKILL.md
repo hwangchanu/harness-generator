@@ -10,6 +10,8 @@ argument-hint: "[what changed]"
 
 The spec (`.harness/spec.yaml`) is the source of truth. Change the spec, never the generated files.
 
+For substantial changes (new conventions, new workflows, a re-interview), first mention once, in the user's language, that the most capable model with high reasoning effort gives the best results, and that `/model` switches it in Claude Code or Codex. Skip this for small edits, and continue with whatever the user decides.
+
 1. Read `.harness/spec.yaml` and run `ENGINE doctor --dir <project>`.
    - "edited by hand" findings: someone changed a generated file. Read the diff and fold the intent into the spec (usually `project.notes` or a custom rule), so the next generate keeps it.
 2. Find out what changed:
