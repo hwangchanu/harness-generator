@@ -19,6 +19,8 @@
 - **안전한 재생성**: 직접 수정한 파일은 절대 덮어쓰지 않습니다. 새 버전은 `*.harness-new`로 옆에 저장합니다.
 - **실제로 동작하는 가드레일**: 위험 명령 차단, 시크릿 파일 보호, 종료 전 자동 검증, 세션 컨텍스트 주입을 훅으로 제공합니다. 훅은 테스트를 거쳤습니다.
 
+**[사용자 흐름과 내부 구조를 다이어그램으로 보기 →](https://claude.ai/artifact/RHFuaNHYhe8LaxVLG9fAgz)**
+
 설계 배경과 도구별 매핑은 [docs/DESIGN.md](docs/DESIGN.md)에 있습니다. 생성 결과 예시는 [examples/nextjs-saas](examples/nextjs-saas/)에서 볼 수 있습니다. [spec](examples/nextjs-saas/spec.yaml)과 [output](examples/nextjs-saas/output/)이 함께 들어 있습니다.
 
 ## 설치
